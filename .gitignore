@@ -1,0 +1,28 @@
+# Environment — never commit secrets
+.env
+
+# Agents
+.agents/
+.gemini/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+dashboard/dist/
+dashboard/.env
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

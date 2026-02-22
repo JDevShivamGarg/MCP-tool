@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install only what init_schema.py needs
+COPY scripts/requirements.init.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy config and init script
+COPY scripts/config.py ./config.py
+COPY scripts/init_schema.py ./init_schema.py
+COPY scripts/init_topics.py ./init_topics.py
+COPY scripts/entrypoint_init.sh ./entrypoint_init.sh
+
+RUN chmod +x entrypoint_init.sh
+
+ENTRYPOINT ["./entrypoint_init.sh"]
